@@ -3,158 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>yungsander // system_error_0x00FF — Portfolio</title>
-  <meta name="description" content="Portfolio of Andrés Donoso (@yungsander). Software developer living a double life between bright Frutiger Aero UIs and dark, distorted analog aesthetics." />
+  <title>yungsander // BLOOD_SLIDES — Interactive Specimen Portfolio</title>
+  <meta name="description" content="Interactive forensic slide box portfolio of Andrés Donoso (@yungsander). Inspect projects specimen by specimen." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="crt-overlay" aria-hidden="true"></div>
 
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#home" class="logo">
+  <!-- TOP FORENSIC BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
         <span class="status-dot"></span>
-        <span>system_error_0x00FF</span>
-      </a>
+        <span>C:\EVIDENCE_BOX\BLOOD_SLIDES.exe</span>
+      </div>
 
-      <div class="nav-right">
-        <button id="themeToggle" class="mode-switch" type="button" aria-label="Toggle visual personality">
+      <div class="topbar-controls">
+        <span class="key-hint" title="Use Up/Down arrow keys to browse slides">[↑/↓] NAVIGATE</span>
+        <button id="sfxToggle" class="hud-btn" type="button" aria-label="Toggle sound effects">
+          🔊 SFX: ON
+        </button>
+        <button id="themeToggle" class="hud-btn accent-btn" type="button" aria-label="Toggle visual personality">
           <span id="modeIcon">👁️</span>
           <span id="modeLabel">DARK_PASSENGER</span>
         </button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
       </div>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#forensics">Forensics</a>
-        <a href="#lab">Forensic_Lab</a>
-        <a href="#evidence">Evidence_01</a>
-        <a href="#contact" class="btn-nav">Contact</a>
-      </nav>
     </div>
   </header>
 
-  <main>
-    <!-- HERO WITH PROFILE BANNER -->
-    <section id="home" class="hero container">
-      <div class="profile-banner-wrap">
-        <img
-          src="banner-profile.png"
-          onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/yungsander/yungsander/main/banner-profile.png';"
-          alt="system_error_0x00FF — yungsander"
-          class="profile-banner"
-        />
+  <!-- MAIN WORKSTATION -->
+  <main class="workstation">
+    <!-- LEFT: HINGED WOODEN SLIDE BOX -->
+    <section class="box-column" aria-label="Wooden Microscope Slide Box">
+      <div class="wooden-box">
+        <!-- OPEN LID -->
+        <div class="box-lid">
+          <div class="lid-paper">
+            <div class="lid-header">
+              <span>SPECIMEN INDEX</span>
+              <span>BOX #00FF</span>
+            </div>
+            <ol class="lid-index-list" id="lidIndexList">
+              <!-- Populated by script.js (01 - 24) -->
+            </ol>
+            <div class="lid-stamp">
+              <strong>MIAMI METRO FORENSICS</strong><br />
+              Subject: @yungsander // SANTIAGO_CL
+            </div>
+          </div>
+        </div>
+
+        <!-- BRASS HINGES -->
+        <div class="box-hinge-bar" aria-hidden="true">
+          <span class="brass-hinge"></span>
+          <span class="brass-hinge"></span>
+        </div>
+
+        <!-- LOWER WOODEN RACK WITH GLASS SLIDES -->
+        <div class="box-base">
+          <div class="rack-interior">
+            <div class="grooved-rail left-rail" aria-hidden="true"></div>
+            <div class="slides-stack" id="slidesStack" role="listbox" aria-label="Project Glass Slides">
+              <!-- Populated by script.js -->
+            </div>
+            <div class="grooved-rail right-rail" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- FRONT BRASS CLASP -->
+        <div class="brass-clasp" aria-hidden="true">
+          <div class="clasp-plate">
+            <div class="clasp-latch"></div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="system-tag">
-        [ http://system_error_0x00FF/ :: TONIGHT'S THE NIGHT ]
-      </div>
-
-      <h1>
-        Hi, I'm <span class="accent-text">Andrés Donoso</span>
-        <small class="handle">@yungsander // SANTIAGO_CL</small>
-      </h1>
-
-      <p class="hero-subtitle">
-        <strong>DAYLIGHT_MASK: FRUTIGER_AERO</strong> // <strong>DARK_PASSENGER: ANALOG_HORROR</strong> 👁️<br />
-        Software developer &amp; IT Engineering student at Duoc UC. Crafting translucent Frutiger Aero mobile apps, Java backends, and resilient data architectures.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#evidence" class="btn btn-primary">Inspect Evidence_01 (uMusic)</a>
-        <a href="https://github.com/yungsander" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub (@yungsander) &nearr;</a>
-      </div>
-
-      <!-- Forensic Terminal -->
-      <div class="terminal-window" role="region" aria-label="System diagnostics">
-        <div class="terminal-header">
+    <!-- RIGHT: BACKLIT SPECIMEN STAGE / PROJECT INSPECTOR -->
+    <section class="inspector-column" id="inspectorPanel" aria-live="polite">
+      <div class="inspector-frame">
+        <div class="inspector-header">
           <div class="window-dots">
             <span></span><span></span><span></span>
           </div>
-          <span class="terminal-title">C:\WINDOWS\SYSTEM32\miami_metro_forensics.exe</span>
+          <span class="inspector-path" id="inspectorPath">STAGE // SPECIMEN_01.SLIDE</span>
+          <div class="slide-stepper">
+            <button id="prevSlideBtn" type="button" title="Previous Slide (Up Arrow)">&larr; PREV</button>
+            <button id="nextSlideBtn" type="button" title="Next Slide (Down Arrow)">NEXT &rarr;</button>
+          </div>
         </div>
-        <pre class="terminal-body"><code>C:\WINDOWS\SYSTEM32&gt; miami_metro_forensics.exe --subject=yungsander
 
-<span class="t-warn">[!] WARNING: DUAL_PERSONALITY_DETECTED</span>
-<span class="t-ok">[+] SUBJECT:</span> yungsander // SANTIAGO_CL
-<span class="t-ok">[+] DAYTIME_COVER:</span> Building clean Frutiger Aero mobile apps (uMusic)
-<span class="t-ok">[+] NIGHT_ROUTINE:</span> Surreal Y2K webcore, analog static &amp; late-night coding
-<span class="t-ok">[+] STATUS:</span> "Tonight's the night. And it's going to happen again and again."</code></pre>
+        <!-- MAGNIFIED GLASS SLIDE STAGE -->
+        <div class="microscope-stage">
+          <div class="stage-reticle" aria-hidden="true"></div>
+          <div class="active-glass-slide">
+            <div class="slide-frosted-label">
+              <span id="slideCodeLabel">SLIDE #01</span>
+              <span id="slideDateLabel">2026 // ACTIVE</span>
+            </div>
+            <div class="slide-specimen-media" id="slideMediaContainer">
+              <!-- Banner or custom visual injected here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- FORENSIC DOSSIER DETAILS -->
+        <div class="dossier-body">
+          <div class="dossier-meta">
+            <span class="case-badge" id="dossierCategory">SPECIMEN #01 // MOBILE &amp; UI</span>
+            <span class="case-status" id="dossierStatus">STATUS: VERIFIED</span>
+          </div>
+
+          <h1 class="dossier-title" id="dossierTitle">uMusic — Local Frutiger Aero Music Player</h1>
+
+          <p class="dossier-desc" id="dossierDesc">
+            100% offline local music player crafted with translucent Frutiger Aero glassmorphism. Features a sleek dark mode, built-in equalizer, and seamless crossfade transitions.
+          </p>
+
+          <ul class="dossier-highlights" id="dossierHighlights">
+            <!-- Bullet points injected here -->
+          </ul>
+
+          <div class="tech-pills" id="dossierStack">
+            <!-- Tech stack tags injected here -->
+          </div>
+
+          <div class="dossier-actions" id="dossierActions">
+            <!-- Action buttons injected here -->
+          </div>
+        </div>
+
+        <!-- FOOTER BAR -->
+        <footer class="inspector-footer">
+          <span>Archived in the dark room of <a href="https://github.com/yungsander" target="_blank" rel="noopener noreferrer">@yungsander</a></span>
+          <span>IG: <a href="https://www.instagram.com/yungdresan/" target="_blank" rel="noopener noreferrer">@yungdresan</a></span>
+        </footer>
       </div>
     </section>
+  </main>
 
-    <!-- BLOOD SLIDES / ABOUT -->
-    <section id="forensics" class="section container">
-      <div class="section-heading">
-        <span class="mono-label">FILE_01</span>
-        <h2>C:\EVIDENCE_BOX\BLOOD_SLIDES.txt</h2>
-      </div>
-
-      <div class="card evidence-doc">
-        <blockquote class="blood-quote">
-          "People fake a lot of human interactions, but I feel like I faked them all, and I fake them very well. My code, however, never lies."
-        </blockquote>
-
-        <ul class="forensic-list">
-          <li>
-            <strong>The Code:</strong> Software developer living a double life between bright nostalgic UIs and dark, distorted analog aesthetics.
-          </li>
-          <li>
-            <strong>Specimen #01:</strong> <a href="https://github.com/yungsander/uMusic" target="_blank" rel="noopener noreferrer">uMusic</a> — local offline music player crafted with translucent Frutiger Aero glassmorphism.
-          </li>
-          <li>
-            <strong>Dark Passenger:</strong> Obsessed with early 2000s internet decay, CRT static, surreal VHS horror, and fullstack &amp; mobile development.
-          </li>
-          <li>
-            <strong>Environment:</strong> Late nights, rain, headphones on, dissecting bugs piece by piece.
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- FORENSIC LAB / TECH STACK -->
-    <section id="lab" class="section container">
-      <div class="section-heading">
-        <span class="mono-label">&gt; SCANNING_SOURCE_CODE... [COMPLETE]</span>
-        <h2>FORENSIC_LAB // Languages I've Worked With</h2>
-      </div>
-
-      <div class="skills-grid">
-        <article class="card skill-card">
-          <div class="skill-code">[+] MOBILE &amp; UI</div>
-          <h3>Mobile &amp; Interface Design</h3>
-          <div class="tech-pills">
-            <span>Dart</span>
-            <span>Flutter</span>
-            <span>Kotlin</span>
-            <span>Frutiger Aero UI</span>
-          </div>
-        </article>
-
-        <article class="card skill-card">
-          <div class="skill-code">[+] BACKEND &amp; CORE</div>
-          <h3>Core Services &amp; APIs</h3>
-          <div class="tech-pills">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>Spring Cloud</span>
-            <span>REST APIs</span>
-          </div>
-        </article>
-
-        <article class="card skill-card">
-          <div class="skill-code">[+] WEB &amp; MARKUP</div>
-          <h3>Frontend &amp; Webcore</h3>
-          <div class="tech-pills">
-            <span>HTML5</span>
-            <span>CSS3</span>
-            <span>JavaScript</span>
-            <span>Karma / Jasmine</span>
-          </div>
-        </article>
-
-        <article class="card skill-card">
-          <div class="skill-code">[+] DATA &amp; INFRA</div>
+  <script src="script.js"></script>
+</body>
+</html>
