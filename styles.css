@@ -554,8 +554,7 @@ body {
 .slide-specimen-media img {
   display: block;
   width: 100%;
-  max-height: 280px;
-  object-fit: cover;
+  height: auto;
 }
 
 /* Custom Specimen Cards for slides without external banner */
