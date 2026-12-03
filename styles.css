@@ -542,7 +542,7 @@ body {
 /* Muestra el banner completo sin recortar */
 .slide-specimen-media img {
   display: block;
-  width: 100%;
+  width: 75%;
   height: auto;
 }
 
